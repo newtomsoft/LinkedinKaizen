@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedinKaizen",
+  "version": "0.1",
+  "description": "Ouvre les posts LinkedIn dans un nouvel onglet avec le clic milieu.",
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/feed*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "linkedinkaizen@example.com"
+    }
+  }
+}
