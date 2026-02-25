@@ -1,0 +1,35 @@
+name: Package Extension
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create Packages
+        run: |
+          cd src
+          # Package pour Chrome
+          zip -r ../LinkedinKaizen_Chrome.zip .
+          # Package pour Firefox
+          zip -r ../LinkedinKaizen_Firefox.xpi .
+          cd ..
+
+      - name: Upload Chrome Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LinkedinKaizen-Chrome
+          path: LinkedinKaizen_Chrome.zip
+
+      - name: Upload Firefox Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LinkedinKaizen-Firefox
+          path: LinkedinKaizen_Firefox.xpi
